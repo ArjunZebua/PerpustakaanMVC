@@ -1,0 +1,22 @@
+﻿@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Dashboard Admin";
+}
+
+<!-- Statistik -->
+<div class="stats">
+    <div class="stat-card">👥 Total User <span>@ViewBag.TotalUser</span></div>
+    <div class="stat-card">📚 Total Buku <span>@ViewBag.TotalBuku</span></div>
+    <div class="stat-card">📖 Total Peminjaman <span>@ViewBag.TotalPeminjaman</span></div>
+    <div class="stat-card">⏳ Peminjaman Aktif <span>@ViewBag.PeminjamanAktif</span></div>
+    <div class="stat-card">⚠️ Terlambat <span>@ViewBag.PeminjamanTerlambat</span></div>
+</div>
+
+<!-- Menu -->
+<div class="menu">
+    <a href="/Buku/Index" class="card">📚 Kelola Buku</a>
+    <a href="/Admin/PeminjamanAktif" class="card">📖 Peminjaman Aktif</a>
+    <a href="/Admin/PeminjamanTerlambat" class="card">⚠️ Peminjaman Terlambat</a>
+    <a href="/Admin/LaporanPeminjaman" class="card">📊 Laporan Peminjaman</a>
+    <a href="/HalamanLoginDanRegister/HalamanLogin" class="card">🚪 Logout</a>
+</div>

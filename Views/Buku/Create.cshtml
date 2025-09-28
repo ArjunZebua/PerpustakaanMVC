@@ -1,0 +1,96 @@
+﻿@model Perpustakaan.Models.DTO.BukuDTO
+
+@{
+    Layout = "_AdminLayout";
+}
+
+<style>
+    .form-container {
+        max-width: 600px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        color: #2c3e50;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 6px;
+        color: #34495e;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+
+    .btn {
+        padding: 10px 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        color: #fff;
+        font-size: 14px;
+    }
+
+    .btn-submit {
+        background-color: #2ecc71;
+    }
+
+        .btn-submit:hover {
+            background-color: #27ae60;
+        }
+
+    .btn-back {
+        background-color: #95a5a6;
+        margin-left: 10px;
+    }
+
+        .btn-back:hover {
+            background-color: #7f8c8d;
+        }
+</style>
+
+<div class="form-container">
+    <h2><i class="fas fa-plus"></i> Tambah Buku</h2>
+
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="form-group">
+            <label for="Judul">Judul Buku</label>
+            <input asp-for="Judul" class="form-control" placeholder="Masukkan judul buku" />
+            <span asp-validation-for="Judul" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="Penulis">Penulis</label>
+            <input asp-for="Penulis" class="form-control" placeholder="Masukkan nama penulis" />
+            <span asp-validation-for="Penulis" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="TahunTerbit">Tahun Terbit</label>
+            <input asp-for="TahunTerbit" type="number" class="form-control" placeholder="Contoh: 2020" />
+            <span asp-validation-for="TahunTerbit" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-submit"><i class="fas fa-save"></i> Simpan</button>
+        <a href="@Url.Action("Index", "Buku")" class="btn btn-back"><i class="fas fa-arrow-left"></i> Kembali</a>
+    </form>
+</div>

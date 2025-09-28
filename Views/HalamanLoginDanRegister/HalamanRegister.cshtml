@@ -1,0 +1,498 @@
+﻿@using Perpustakaan.Models.DTO
+@model RegisterDTO
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Akun - Perpustakaan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --light: #ffffff;
+            --dark: #1f2937;
+            --gray: #6b7280;
+            --light-gray: #f3f4f6;
+            --applicant-accent: #7c3aed;
+        }
+
+        *::-webkit-scrollbar {
+            display: none;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background-color: var(--light);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-image: url('https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: overlay;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .applicant-register-container {
+            width: 100%;
+            max-width: 500px;
+            background: var(--light);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .applicant-header {
+            background: var(--applicant-accent);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+            .applicant-header h1 {
+                font-size: 1.8rem;
+                font-weight: 700;
+                margin-bottom: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+                .applicant-header h1 i {
+                    margin-right: 12px;
+                    font-size: 1.6rem;
+                }
+
+            .applicant-header p {
+                font-size: 1rem;
+                opacity: 0.9;
+            }
+
+        .applicant-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .applicant-form-container {
+            padding: 30px;
+        }
+
+        .applicant-notice {
+            background: #f0f9ff;
+            border-left: 4px solid #38bdf8;
+            padding: 12px 15px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+            .applicant-notice i {
+                color: #38bdf8;
+                margin-right: 10px;
+                font-size: 1.1rem;
+            }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+            .input-with-icon input {
+                width: 100%;
+                padding: 14px 14px 14px 45px;
+                border: 1px solid #d1d5db;
+                border-radius: 8px;
+                font-size: 1rem;
+                transition: all 0.3s;
+            }
+
+                .input-with-icon input:focus {
+                    outline: none;
+                    border-color: var(--applicant-accent);
+                    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+                }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        .show-password-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            cursor: pointer;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .btn-register {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--applicant-accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+
+            .btn-register:hover {
+                background-color: #6d28d9;
+            }
+
+        .password-rules {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+            .password-rules ul {
+                padding-left: 20px;
+                margin-top: 5px;
+            }
+
+            .password-rules li {
+                margin-bottom: 3px;
+                transition: color 0.3s;
+            }
+
+            .password-rules .valid {
+                color: #10b981;
+            }
+
+            .password-rules .invalid {
+                color: #ef4444;
+            }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+            .login-link a {
+                color: var(--applicant-accent);
+                text-decoration: none;
+                font-weight: 600;
+            }
+
+                .login-link a:hover {
+                    text-decoration: underline;
+                }
+
+        .secure-notice {
+            text-align: center;
+            margin-top: 20px;
+            padding: 12px;
+            background: #f9fafb;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .secure-notice i {
+                color: #22c55e;
+                margin-right: 8px;
+            }
+
+        .social-login {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            color: var(--dark);
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+            .social-btn.google:hover {
+                background: #db4437;
+                color: white;
+            }
+
+            .social-btn.linkedin:hover {
+                background: #0077b5;
+                color: white;
+            }
+
+            .social-btn.facebook:hover {
+                background: #4267B2;
+                color: white;
+            }
+
+        @@media (max-width: 576px) {
+            body {
+                padding: 15px;
+                background-image: none;
+            }
+
+            .applicant-register-container {
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+
+            .applicant-header {
+                padding: 20px;
+            }
+
+            .applicant-form-container {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="applicant-register-container">
+        <div class="applicant-header">
+            <span class="applicant-badge">Pelamar</span>
+            <h1><i class="fas fa-user-plus"></i> Daftar Akun Baru</h1>
+            <p>Bergabunglah dan temukan pekerjaan impian Anda</p>
+        </div>
+
+        <div class="applicant-form-container">
+            <div class="applicant-notice">
+                <i class="fas fa-info-circle"></i>
+                <div>Isi form berikut untuk membuat akun baru.</div>
+            </div>
+
+            <form asp-controller="HalamanLoginDanRegister" id="regisForm" asp-action="HalamanRegister" method="post">
+                <div class="form-group">
+                    <label for="Username">Username</label>
+                    <div class="input-with-icon">
+                        <span class="input-icon"><i class="fas fa-user"></i></span>
+                        <input type="text" asp-for="Username" id="Username" placeholder="Masukkan username" required />
+                    </div>
+                    <span class="error-message" asp-validation-for="Username"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="Email">Email</label>
+                    <div class="input-with-icon">
+                        <span class="input-icon"><i class="fas fa-envelope"></i></span>
+                        <input type="email" asp-for="Email" id="Email" placeholder="Masukkan email" required />
+                    </div>
+                    <span class="error-message" asp-validation-for="Email"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="Password">Password</label>
+                    <div class="input-with-icon">
+                        <span class="input-icon"><i class="fas fa-lock"></i></span>
+                        <input type="password" asp-for="Password" id="password" placeholder="Masukkan password" required />
+                        <span class="show-password-icon" onclick="togglePassword()">
+                            <i class="fas fa-eye"></i>
+                        </span>
+                    </div>
+                    <span class="error-message" asp-validation-for="Password"></span>
+
+                    <div class="password-rules">
+                        <small>Password harus:</small>
+                        <ul>
+                            <li id="rule-length">Minimal 8 karakter</li>
+                            <li id="rule-upper">Mengandung huruf kapital</li>
+                            <li id="rule-lower">Mengandung huruf kecil</li>
+                            <li id="rule-digit">Mengandung angka</li>
+                            <li id="rule-special">Tidak mengandung special karakter</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="ConfirmPassword">Konfirmasi Password</label>
+                    <div class="input-with-icon">
+                        <span class="input-icon"><i class="fas fa-lock"></i></span>
+                        <input type="password" asp-for="ConfirmPassword" id="confirmPassword" placeholder="Ulangi password" required />
+                    </div>
+                    <span class="error-message" asp-validation-for="ConfirmPassword"></span>
+                </div>
+
+                <button type="submit" class="btn-register">Daftar Akun Baru</button>
+            </form>
+
+            <div class="social-login">
+                <a href="#" class="social-btn google"><i class="fab fa-google"></i></a>
+                <a href="#" class="social-btn linkedin"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="social-btn facebook"><i class="fab fa-facebook-f"></i></a>
+            </div>
+
+            <div class="login-link">
+                Sudah memiliki akun? <a href="/HalamanLoginDanRegister/HalamanLogin">Login di sini</a>
+            </div>
+
+            <div class="secure-notice">
+                <i class="fas fa-shield-alt"></i>
+                <span>Data pribadi Anda terlindungi dengan aman</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        // Fungsi toggle password
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const confirmInput = document.getElementById('confirmPassword');
+            const eyeIcon = document.querySelector('.show-password-icon i');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                confirmInput.type = 'text';
+                eyeIcon.className = 'fas fa-eye-slash';
+            } else {
+                passwordInput.type = 'password';
+                confirmInput.type = 'password';
+                eyeIcon.className = 'fas fa-eye';
+            }
+        }
+
+        // Validasi real-time password
+        document.getElementById('password').addEventListener('input', function () {
+            const password = this.value;
+            updatePasswordRules(password);
+        });
+
+        function updatePasswordRules(password) {
+            // Minimal 8 karakter
+            document.getElementById('rule-length').className = password.length >= 8 ? 'valid' : 'invalid';
+
+            // Mengandung huruf kapital
+            document.getElementById('rule-upper').className = /[A-Z]/.test(password) ? 'valid' : 'invalid';
+
+            // Mengandung huruf kecil
+            document.getElementById('rule-lower').className = /[a-z]/.test(password) ? 'valid' : 'invalid';
+
+            // Mengandung angka
+            document.getElementById('rule-digit').className = /[0-9]/.test(password) ? 'valid' : 'invalid';
+
+            // Tidak mengandung special karakter
+            document.getElementById('rule-special').className = /^[a-zA-Z0-9]+$/.test(password) ? 'valid' : 'invalid';
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.getElementById('regisForm');
+
+            // Simpan nilai TempData ke variabel JavaScript sebelum digunakan
+            const successMessage = '@Html.Raw(TempData["SuccessMessage"]?.ToString().Replace("'", "\\'"))';
+            const errorMessage = '@Html.Raw(TempData["ErrorMessage"]?.ToString().Replace("'", "\\'"))';
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // Tampilkan konfirmasi
+                Swal.fire({
+                    title: 'Daftar Akun?',
+                    text: "Apakah Anda yakin ingin mendaftar akun baru?",
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonColor: '#7c3aed',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Ya, Daftar',
+                    cancelButtonText: 'Batal'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // Tampilkan loading
+                        Swal.fire({
+                            title: 'Sedang mendaftarkan',
+                            text: 'Mohon tunggu sebentar...',
+                            icon: 'info',
+                            allowOutsideClick: false,
+                            showConfirmButton: false,
+                            didOpen: () => {
+                                Swal.showLoading()
+                            }
+                        });
+
+                        // Submit form
+                        form.submit();
+                    }
+                });
+            });
+
+            // Tampilkan popup berdasarkan nilai yang disimpan
+            if (successMessage && successMessage !== '') {
+                Swal.fire({
+                    title: 'Berhasil Daftar!',
+                    text: successMessage,
+                    icon: 'success',
+                    confirmButtonColor: '#7c3aed'
+                });
+            }
+
+            if (errorMessage && errorMessage !== '') {
+                Swal.fire({
+                    title: 'Pendaftaran Gagal!',
+                    text: errorMessage,
+                    icon: 'error',
+                    confirmButtonColor: '#d33'
+                });
+            }
+        });
+    </script>
+</body>
+</html>

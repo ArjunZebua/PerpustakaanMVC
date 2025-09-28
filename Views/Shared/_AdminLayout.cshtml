@@ -1,0 +1,50 @@
+﻿@model IEnumerable<Perpustakaan.Models.DTO.PeminjamanDetailDTO>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Peminjaman Aktif - Admin";
+}
+
+<h4>📖 Peminjaman Aktif Semua User</h4>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Judul Buku</th>
+                <th>Tanggal Pinjam</th>
+                <th>Lama Pinjam</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var pinjam in Model)
+                {
+                    var lamaPinjam = (DateTime.Now - pinjam.TanggalPinjam).Days;
+                    var statusClass = lamaPinjam > 7 ? "badge-danger" : "badge-warning";
+                    var statusText = lamaPinjam > 7 ? "Terlambat" : "Dipinjam";
+
+                    <tr>
+                        <td>@pinjam.Username</td>
+                        <td>@pinjam.JudulBuku</td>
+                        <td>@pinjam.TanggalPinjam.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@lamaPinjam hari</td>
+                        <td>
+                            <span class="badge @statusClass">@statusText</span>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5" class="text-center">Tidak ada peminjaman aktif</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<a href="@Url.Action("Dashboard", "Admin")" class="btn btn-primary">Kembali ke Dashboard</a>

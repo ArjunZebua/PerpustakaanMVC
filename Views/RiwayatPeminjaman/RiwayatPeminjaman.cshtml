@@ -1,0 +1,56 @@
+﻿@model IEnumerable<Perpustakaan.Models.DTO.PeminjamanDetailDTO>
+@{
+    Layout = "_UserLayout";
+    ViewData["Title"] = "Riwayat Peminjaman";
+}
+
+<h4>📖 Riwayat Peminjaman Buku</h4>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Judul Buku</th>
+                <th>Tanggal Pinjam</th>
+                <th>Tanggal Kembali</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var pinjam in Model)
+                {
+                    <tr>
+                        <td>@pinjam.JudulBuku</td>
+                        <td>@pinjam.TanggalPinjam.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@(pinjam.TanggalKembali?.ToString("dd/MM/yyyy HH:mm") ?? "-")</td>
+                        <td>
+                            <span class="badge @(pinjam.Status == "Dipinjam" ? "badge-warning" : "badge-success")">
+                                @pinjam.Status
+                            </span>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="4" class="text-center">Belum ada riwayat peminjaman</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<a href="@Url.Action("Index", "HomeUser")" class="btn btn-primary">Kembali ke Daftar Buku</a>

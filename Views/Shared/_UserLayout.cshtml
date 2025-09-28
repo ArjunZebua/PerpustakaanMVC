@@ -1,0 +1,136 @@
+﻿
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Perpustakaan</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 16px;
+            color: #555;
+        }
+
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 2px solid #eee;
+        }
+
+        h4 {
+            color: #34495e;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+            ul li {
+                margin: 12px 0;
+            }
+
+                ul li a {
+                    display: block;
+                    padding: 12px 18px;
+                    background: #3498db;
+                    color: #fff;
+                    text-decoration: none;
+                    border-radius: 8px;
+                    transition: background 0.2s ease-in-out;
+                }
+
+                    ul li a:hover {
+                        background: #2980b9;
+                    }
+        /* Card Buku */
+        .books {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .book-card {
+            background: #fdfdfd;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease;
+        }
+
+            .book-card:hover {
+                transform: translateY(-5px);
+            }
+
+            .book-card h5 {
+                margin: 0 0 8px;
+                font-size: 18px;
+                color: #2c3e50;
+            }
+
+            .book-card p {
+                margin: 4px 0;
+                font-size: 14px;
+                color: #666;
+            }
+
+            .book-card button {
+                margin-top: 10px;
+                padding: 8px 12px;
+                background: #2ecc71;
+                border: none;
+                border-radius: 6px;
+                color: #fff;
+                cursor: pointer;
+                transition: background 0.2s ease;
+            }
+
+                .book-card button:hover {
+                    background: #27ae60;
+                }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Selamat Datang, @ViewBag.Username 👋</h2>
+        <p>Anda login sebagai: <b>@ViewBag.Role</b></p>
+
+        <hr />
+
+        <h4>Menu Perpustakaan</h4>
+        <ul>
+            <li><a href="#">📚 Lihat Daftar Buku</a></li>
+            <li><a href="#">📖 Riwayat Peminjaman</a></li>
+            <li><a href="#">⚙️ Edit Profil</a></li>
+            <li><a href="/HalamanLoginDanRegister/HalamanLogin">🚪 Logout</a></li>
+        </ul>
+
+        <hr />
+
+       @RenderBody()
+    </div>
+</body>
+</html>

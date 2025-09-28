@@ -1,0 +1,167 @@
+﻿@model IEnumerable<Perpustakaan.Models.DTO.BukuDTO>
+@using Perpustakaan.Interface
+@inject IPeminjaman PeminjamanService
+
+@{
+    Layout = "_UserLayout";
+
+    var userIdClaim = User.Claims.FirstOrDefault(c => c.Type == "UserId");
+    int userId = 0;
+
+    if (userIdClaim != null && int.TryParse(userIdClaim.Value, out int parsedUserId))
+    {
+        userId = parsedUserId;
+    }
+
+    bool memilikiPeminjamanAktif = false;
+    if (userId > 0)
+    {
+        memilikiPeminjamanAktif = await PeminjamanService.UserMemilikiPeminjamanAktifAsync(userId);
+    }
+}
+
+<h4>📚 Daftar Buku</h4>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+@if (userId == 0)
+{
+    <div class="alert alert-danger">
+        <strong>❌ Error:</strong> User ID tidak valid. Silakan login kembali.
+        <br>
+        <a href="@Url.Action("HalamanLogin", "HalamanLoginDanRegister")" class="btn btn-sm btn-outline-primary mt-2">Login Kembali</a>
+    </div>
+}
+else if (memilikiPeminjamanAktif)
+{
+    <div class="alert alert-warning">
+        <strong>⚠️ Peringatan:</strong> Anda sedang meminjam buku. Harap kembalikan terlebih dahulu sebelum meminjam buku baru.
+        <br>
+        <!-- PASTIKAN LINK INI MENGARAH KE PEMINJAMAN CONTROLLER -->
+        <a href="@Url.Action("PeminjamanAktif", "Peminjaman")" class="btn btn-sm btn-outline-primary mt-2">Lihat Peminjaman Aktif</a>
+    </div>
+}
+
+<div class="books">
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var buku in Model)
+        {
+            <div class="book-card">
+                <h5>@buku.Judul</h5>
+                <p><strong>Penulis:</strong> @buku.Penulis</p>
+                <p><strong>Tahun:</strong> @buku.TahunTerbit</p>
+                <p><strong>Status:</strong> @buku.Status</p>
+
+                @if (userId > 0 && !memilikiPeminjamanAktif)
+                {
+                    <form asp-controller="Peminjaman" asp-action="PinjamBuku" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="BukuId" value="@buku.BukuId" />
+                        <input type="hidden" name="UserId" value="@userId" />
+                        <button type="submit" class="btn-pinjam">📚 Pinjam Buku</button>
+                    </form>
+                }
+                else if (userId > 0 && memilikiPeminjamanAktif)
+                {
+                    <button type="button" class="btn-disabled" disabled>❌ Sedang Meminjam Buku Lain</button>
+                }
+                else
+                {
+                    <button type="button" class="btn-disabled" disabled>❌ Tidak Dapat Meminjam</button>
+                }
+            </div>
+        }
+    }
+    else
+    {
+        <p>Belum ada buku tersedia.</p>
+    }
+</div>
+
+<!-- Tambahkan link navigasi yang jelas -->
+<div class="navigation-links mt-4">
+    <a href="@Url.Action("PeminjamanAktif", "Peminjaman")" class="btn btn-info">📖 Lihat Peminjaman Aktif</a>
+    <a href="@Url.Action("RiwayatPeminjaman", "Peminjaman")" class="btn btn-secondary">📋 Riwayat Peminjaman</a>
+</div>
+
+<style>
+    .books {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 15px;
+    }
+
+    .book-card {
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.2s;
+    }
+
+        .book-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .book-card h5 {
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+
+        .book-card p {
+            margin: 5px 0;
+            font-size: 14px;
+            color: #555;
+        }
+
+    .btn-pinjam {
+        margin-top: 15px;
+        padding: 10px;
+        background-color: #3498db;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background-color 0.3s;
+    }
+
+        .btn-pinjam:hover {
+            background-color: #2980b9;
+        }
+
+    .btn-disabled {
+        margin-top: 15px;
+        padding: 10px;
+        background-color: #95a5a6;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        cursor: not-allowed;
+    }
+
+    .navigation-links {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+    }
+
+    .alert {
+        padding: 15px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+    }
+</style>

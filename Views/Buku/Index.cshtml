@@ -1,0 +1,114 @@
+﻿@model IEnumerable<Perpustakaan.Models.DTO.BukuDTO>
+
+@{
+    Layout = "_AdminLayout";
+}
+
+<style>
+    .book-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .book-card {
+        background: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+        .book-card h4 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .book-card p {
+            margin: 4px 0;
+            color: #555;
+        }
+
+    .book-actions {
+        margin-top: 12px;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .btn {
+        padding: 8px 12px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        color: #fff;
+        font-size: 14px;
+    }
+
+    .btn-update {
+        background-color: #3498db;
+    }
+
+        .btn-update:hover {
+            background-color: #2980b9;
+        }
+
+    .btn-delete {
+        background-color: #e74c3c;
+    }
+
+        .btn-delete:hover {
+            background-color: #c0392b;
+        }
+
+    .btn-add {
+        background-color: #2ecc71;
+        margin-bottom: 20px;
+    }
+
+        .btn-add:hover {
+            background-color: #27ae60;
+        }
+</style>
+
+<div class="container mt-4">
+    <h2><i class="fas fa-book"></i> Daftar Buku</h2>
+    <a href="@Url.Action("Create", "Buku")">
+        <button class="btn btn-add"><i class="fas fa-plus"></i> Tambah Buku</button>
+    </a>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="book-container">
+            @foreach (var buku in Model)
+            {
+                <div class="book-card">
+                    <div>
+                        <h4>@buku.Judul</h4>
+                        <p><b>Penulis:</b> @buku.Penulis</p>
+                        <p><b>Tahun:</b> @buku.TahunTerbit</p>
+                    </div>
+                    <div class="book-actions">
+                        <a href="@Url.Action("Edit", "Buku", new { id = buku.BukuId })" class="btn btn-update">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+                        <form method="post" action="@Url.Action("Delete", "Buku")" style="display:inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@buku.BukuId" />
+                            <button type="submit" class="btn btn-delete">
+                                <i class="fas fa-trash"></i> Hapus
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p>Belum ada data buku.</p>
+    }
+</div>
